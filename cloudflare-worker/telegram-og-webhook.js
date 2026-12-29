@@ -1,7 +1,7 @@
 /**
  * Cloudflare Worker: Ghost webhook → immediate Telegram OG fix (.jpg re-upload).
  *
- * Secrets: GHOST_URL (https://xxx.ghost.io), GHOST_ADMIN_API_KEY (id:hex),
+ * Secrets: GHOST_URL (https://blog.themarfa.name), GHOST_ADMIN_API_KEY (id:hex),
  *          optional WEBHOOK_SECRET (must match Ghost webhook secret).
  *
  * Ghost Admin → Integrations → webhooks:

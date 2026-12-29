@@ -17,7 +17,7 @@ This is a Python project — treat `requirements.txt` like `package.json`.
 
 1. **Before adding a package:** check PyPI + OSV (see check-dep skill). Prefer packages already listed.
 2. **Pin with a lower bound of the current latest** when adding (`pkg>=X.Y.Z,<next_major`), not a remembered old version.
-3. **Immediately after install:** run `pip-audit -r requirements.txt` (Python ≥3.10). Fix or do not merge on known vulns.
+3. **Immediately after install:** run `pip-audit -r requirements.txt` (Python ≥3.10). Fix or do not merge on known vulns. Temporary allowlist: `CVE-2026-137940` until Pillow 13.1.0 is published; this repo does not use `ImageMath`.
 4. **Periodically:** `pip list --outdated` (or `pip-audit`) and bump when safe.
 5. **Never commit `.env`.** Secrets only in env / GitHub Actions secrets.
 6. **CI enforces** `pip-audit` and `gitleaks` on every push/PR (`.github/workflows/security.yml`).

@@ -25,7 +25,9 @@ jobs:
           pip install -r requirements.txt pip-audit
 
       - name: pip-audit (fail on known vulns)
-        run: pip-audit -r requirements.txt
+        # CVE-2026-137940 is fixed in Pillow 13.1.0, which is not on PyPI yet (latest is 13.0.0).
+        # Prepper uses PIL for open/crop/resize only and never calls ImageMath.
+        run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
 
   gitleaks:
     runs-on: ubuntu-latest

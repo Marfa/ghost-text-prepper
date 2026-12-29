@@ -85,7 +85,9 @@ Cron **каждые 30 минут**: workflow **Telegram OG fix (frequent)**.
 
 GitHub Actions: cron `0 6 * * *` UTC + `workflow_dispatch`. Ручная обработка одной ссылки: Actions → **Prep one post** (поле `post` = URL/slug, опционально `force`).
 
-Secrets: `GHOST_ADMIN_API_KEY`, `HF_TOKEN`, `GROQ_API_KEY` (fallback), `BOTHUB_API_KEY` (обложки). Variables: `GHOST_URL`, `HF_TEXT_MODEL`, `BOTHUB_IMAGE_MODEL`, `BOTHUB_IMAGE_MODEL_FALLBACK`, `BOTHUB_IMAGE_SIZE`, `BOTHUB_GEN_SIZE` (публичный URL сайта — не секрет, иначе Job Summary маскирует ссылки).
+Публичный `blog.themarfa.name` остаётся за Cloudflare Bot Fight Mode. Jobs, которым нужен Ghost Admin API, открывают SSH-туннель на origin VPS (`scripts/ci-ghost-origin-ssh.sh`) и ходят на `https://blog.themarfa.name` уже мимо challenge.
+
+Secrets: `GHOST_ADMIN_API_KEY`, `HF_TOKEN`, `GROQ_API_KEY` (fallback), `BOTHUB_API_KEY` (обложки), `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`. Variables: `GHOST_URL`, `HF_TEXT_MODEL`, `BOTHUB_IMAGE_MODEL`, `BOTHUB_IMAGE_MODEL_FALLBACK`, `BOTHUB_IMAGE_SIZE`, `BOTHUB_GEN_SIZE` (публичный URL сайта — не секрет, иначе Job Summary маскирует ссылки).
 
 ## Лицензия
 

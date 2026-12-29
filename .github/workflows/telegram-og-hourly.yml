@@ -31,6 +31,13 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Reach Ghost origin over VPS SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: bash scripts/ci-ghost-origin-ssh.sh
+
       - name: Fix Telegram OG images
         env:
           GHOST_URL: ${{ vars.GHOST_URL }}

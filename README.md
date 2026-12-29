@@ -64,7 +64,7 @@ Telegram кэширует превью в момент **первого** зап
 
 ```bash
 cd cloudflare-worker
-npx wrangler secret put GHOST_URL          # https://xxx.ghost.io
+npx wrangler secret put GHOST_URL          # https://blog.themarfa.name
 npx wrangler secret put GHOST_ADMIN_API_KEY
 npx wrangler deploy
 WEBHOOK_TARGET_URL=https://ghost-telegram-og-webhook.<you>.workers.dev/ \

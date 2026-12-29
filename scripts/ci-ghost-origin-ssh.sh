@@ -13,10 +13,17 @@ KEY_FILE="${HOME}/.ssh/ghost_vps"
 install -d -m 700 "${HOME}/.ssh"
 printf '%s\n' "${VPS_SSH_KEY}" > "${KEY_FILE}"
 chmod 600 "${KEY_FILE}"
-ssh-keyscan -T 15 -H "${VPS_HOST}" >> "${HOME}/.ssh/known_hosts"
+KNOWN_HOSTS="${HOME}/.ssh/known_hosts"
+ssh-keyscan -T 15 -H "${VPS_HOST}" >> "${KNOWN_HOSTS}"
+if ! grep -q . "${KNOWN_HOSTS}"; then
+  echo "ssh-keyscan wrote no host keys for VPS_HOST" >&2
+  exit 1
+fi
 
 # Bind local 443 so https://blog.themarfa.name keeps a matching origin certificate.
+# sudo ssh reads root's known_hosts unless UserKnownHostsFile is set.
 sudo ssh -i "${KEY_FILE}" -o IdentitiesOnly=yes -o ExitOnForwardFailure=yes \
+  -o UserKnownHostsFile="${KNOWN_HOSTS}" -o StrictHostKeyChecking=yes \
   -f -N -L "443:127.0.0.1:443" "${VPS_USER}@${VPS_HOST}"
 sleep 1
 

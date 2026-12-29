@@ -11,7 +11,9 @@ GHOST_PUBLIC_HOST="${GHOST_PUBLIC_HOST:-blog.themarfa.name}"
 KEY_FILE="${HOME}/.ssh/ghost_vps"
 
 install -d -m 700 "${HOME}/.ssh"
-printf '%s\n' "${VPS_SSH_KEY}" > "${KEY_FILE}"
+# OpenSSH rejects keys with CR; GitHub secrets may keep Windows line endings.
+umask 077
+printf '%s\n' "${VPS_SSH_KEY}" | tr -d '\r' > "${KEY_FILE}"
 chmod 600 "${KEY_FILE}"
 KNOWN_HOSTS="${HOME}/.ssh/known_hosts"
 ssh-keyscan -T 15 -H "${VPS_HOST}" >> "${KNOWN_HOSTS}"

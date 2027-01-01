@@ -10,6 +10,8 @@
  */
 const PNG_RE = /\.png(?:\?|$)/i;
 const JPEG_RE = /\.jpe?g(?:\?|$)/i;
+// blog.themarfa.name challenges requests with an empty User-Agent.
+const GHOST_UA = "ghost-telegram-og-webhook";
 
 function b64url(buf) {
   return btoa(String.fromCharCode(...new Uint8Array(buf)))
@@ -72,6 +74,7 @@ async function ghostJson(env, method, path, body) {
       Authorization: `Ghost ${token}`,
       "Accept-Version": "v5.0",
       "Content-Type": "application/json",
+      "User-Agent": GHOST_UA,
     },
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -87,7 +90,7 @@ async function uploadJpeg(env, bytes, filename) {
   form.append("purpose", "image");
   const res = await fetch(`${adminBase(env.GHOST_URL)}/ghost/api/admin/images/upload/`, {
     method: "POST",
-    headers: { Authorization: `Ghost ${token}`, "Accept-Version": "v5.0" },
+    headers: { Authorization: `Ghost ${token}`, "Accept-Version": "v5.0", "User-Agent": GHOST_UA },
     body: form,
   });
   const text = await res.text();
